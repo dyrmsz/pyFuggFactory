@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=67"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "dep-audit"
+version = "1.0.0"
+description = "Python dependency security audit tool — generates compliance-grade reports for FedRAMP environments"
+readme = "README_AUDIT.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Aidvantage / Maximus" }]
+keywords = ["security", "audit", "dependencies", "FedRAMP", "compliance", "SBOM", "CVE"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-mock",
+]
+
+[project.scripts]
+dep-audit = "dep_audit.cli:main"
+
+[project.urls]
+"Source Code" = "https://github.com/dyrmsz/pyfuggfactory"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dep_audit*"]
